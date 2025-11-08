@@ -1,0 +1,851 @@
+<header role="banner" aria-label="Carpool Application Header" class="header">
+  <h1>Carpool Mobile Application</h1>
+  <nav aria-label="Primary navigation" class="nav">
+    <button id="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation menu">
+      ☰ Menu
+    </button>
+    <ul id="nav-menu" class="nav-menu" hidden>
+      <li><a href="#registration" tabindex="0">Register</a></li>
+      <li><a href="#ride-offers" tabindex="0">Ride Offers</a></li>
+      <li><a href="#search-rides" tabindex="0">Search Rides</a></li>
+      <li><a href="#chat" tabindex="0">Chat</a></li>
+      <li><a href="#map" tabindex="0">Map</a></li>
+      <li><a href="#notifications" tabindex="0">Notifications</a></li>
+      <li><a href="#admin-dashboard" tabindex="0">Admin Dashboard</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main role="main" class="main-content">
+  <section id="registration" aria-labelledby="registration-title" class="section registration-section">
+    <h2 id="registration-title">User Registration & Authentication</h2>
+    <form id="registration-form" aria-describedby="registration-desc" novalidate>
+      <p id="registration-desc">Create your account to start carpooling. All fields are required.</p>
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username" autocomplete="username" required aria-required="true" aria-describedby="username-error" />
+      <span id="username-error" class="error-message" aria-live="polite"></span>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" autocomplete="email" required aria-required="true" aria-describedby="email-error" />
+      <span id="email-error" class="error-message" aria-live="polite"></span>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" autocomplete="new-password" required aria-required="true" aria-describedby="password-error" />
+      <span id="password-error" class="error-message" aria-live="polite"></span>
+
+      <label for="role">Role</label>
+      <select id="role" name="role" required aria-required="true" aria-describedby="role-error">
+        <option value="" disabled selected>Select your role</option>
+        <option value="driver">Driver</option>
+        <option value="passenger">Passenger</option>
+      </select>
+      <span id="role-error" class="error-message" aria-live="polite"></span>
+
+      <button type="submit" aria-label="Register new user">Register</button>
+    </form>
+    <div id="registration-feedback" role="alert" aria-live="assertive" class="feedback"></div>
+  </section>
+
+  <section id="ride-offers" aria-labelledby="ride-offers-title" class="section ride-offers-section">
+    <h2 id="ride-offers-title">Create Ride Offer</h2>
+    <form id="ride-offer-form" novalidate>
+      <label for="origin">Origin</label>
+      <input type="text" id="origin" name="origin" required aria-required="true" aria-describedby="origin-error" />
+
+      <label for="destination">Destination</label>
+      <input type="text" id="destination" name="destination" required aria-required="true" aria-describedby="destination-error" />
+
+      <label for="date">Date</label>
+      <input type="date" id="date" name="date" required aria-required="true" aria-describedby="date-error" />
+
+      <label for="time">Time</label>
+      <input type="time" id="time" name="time" required aria-required="true" aria-describedby="time-error" />
+
+      <label for="seats">Available Seats</label>
+      <input type="number" id="seats" name="seats" min="1" max="10" required aria-required="true" aria-describedby="seats-error" />
+
+      <label for="price">Price (optional)</label>
+      <input type="number" id="price" name="price" min="0" step="0.01" aria-describedby="price-error" />
+
+      <button type="submit" aria-label="Create ride offer">Create Offer</button>
+    </form>
+    <div id="ride-offer-feedback" role="alert" aria-live="assertive" class="feedback"></div>
+
+    <div id="ride-offers-list" aria-live="polite" aria-label="List of your ride offers" class="ride-list"></div>
+  </section>
+
+  <section id="search-rides" aria-labelledby="search-rides-title" class="section search-rides-section">
+    <h2 id="search-rides-title">Search Rides</h2>
+    <form id="search-rides-form" novalidate>
+      <label for="search-origin">Origin</label>
+      <input type="text" id="search-origin" name="search-origin" aria-describedby="search-origin-error" />
+
+      <label for="search-destination">Destination</label>
+      <input type="text" id="search-destination" name="search-destination" aria-describedby="search-destination-error" />
+
+      <label for="search-date">Date</label>
+      <input type="date" id="search-date" name="search-date" aria-describedby="search-date-error" />
+
+      <button type="submit" aria-label="Search for rides">Search</button>
+    </form>
+    <div id="search-results" aria-live="polite" aria-label="Search results for rides" class="ride-list"></div>
+  </section>
+
+  <section id="chat" aria-labelledby="chat-title" class="section chat-section" hidden>
+    <h2 id="chat-title">In-App Chat</h2>
+    <div id="chat-messages" role="log" aria-live="polite" aria-relevant="additions" class="chat-messages"></div>
+    <form id="chat-form" aria-label="Send chat message">
+      <label for="chat-input" class="visually-hidden">Message input</label>
+      <input type="text" id="chat-input" name="chat-input" autocomplete="off" required aria-required="true" aria-describedby="chat-error" />
+      <button type="submit" aria-label="Send message">Send</button>
+    </form>
+    <span id="chat-error" class="error-message" aria-live="polite"></span>
+  </section>
+
+  <section id="map" aria-label="Map and Ride Tracking" class="section map-section">
+    <h2>Map & Ride Tracking</h2>
+    <div id="map-container" role="region" aria-live="polite" aria-label="Map showing routes and real-time ride tracking" tabindex="0">
+      <p>Loading map...</p>
+    </div>
+  </section>
+
+  <section id="notifications" aria-labelledby="notifications-title" class="section notifications-section" hidden>
+    <h2 id="notifications-title">Notifications</h2>
+    <ul id="notifications-list" role="list" aria-live="polite" aria-relevant="additions" class="notifications-list"></ul>
+  </section>
+
+  <section id="admin-dashboard" aria-labelledby="admin-dashboard-title" class="section admin-dashboard-section" hidden>
+    <h2 id="admin-dashboard-title">Admin Dashboard</h2>
+    <div id="admin-content" role="region" aria-live="polite">
+      <p>Loading admin data...</p>
+    </div>
+  </section>
+</main>
+
+<footer role="contentinfo" class="footer">
+  <p>&copy; 2024 Carpool Mobile Application. All rights reserved.</p>
+</footer>
+
+<style>
+  :root {
+    --primary-color: #0078d7;
+    --secondary-color: #005a9e;
+    --background-color: #f9f9f9;
+    --text-color: #222;
+    --error-color: #d93025;
+    --success-color: #188038;
+    --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+      Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-family);
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .header h1 {
+    margin: 0;
+    font-size: 1.5rem;
+  }
+
+  .nav {
+    position: relative;
+  }
+
+  #nav-toggle {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+  }
+
+  #nav-menu {
+    list-style: none;
+    margin: 0;
+    padding: 0.5rem 0 0 0;
+    background-color: var(--primary-color);
+    position: absolute;
+    right: 0;
+    top: 100%;
+    border-radius: 0 0 0.25rem 0.25rem;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    min-width: 150px;
+    z-index: 1000;
+  }
+
+  #nav-menu li {
+    margin: 0;
+  }
+
+  #nav-menu li a {
+    display: block;
+    padding: 0.5rem 1rem;
+    color: white;
+    text-decoration: none;
+  }
+
+  #nav-menu li a:hover,
+  #nav-menu li a:focus {
+    background-color: var(--secondary-color);
+    outline: none;
+  }
+
+  .main-content {
+    flex-grow: 1;
+    padding: 1rem;
+    max-width: 900px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .section {
+    background: white;
+    border-radius: 0.25rem;
+    padding: 1rem 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+
+  h2 {
+    margin-top: 0;
+    font-size: 1.25rem;
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 0.25rem;
+  }
+
+  form {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  label {
+    font-weight: 600;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="date"],
+  input[type="time"],
+  input[type="number"],
+  select {
+    padding: 0.5rem;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 0.25rem;
+    width: 100%;
+  }
+
+  input[type="text"]:focus,
+  input[type="email"]:focus,
+  input[type="password"]:focus,
+  input[type="date"]:focus,
+  input[type="time"]:focus,
+  input[type="number"]:focus,
+  select:focus {
+    border-color: var(--primary-color);
+    outline: none;
+    box-shadow: 0 0 3px var(--primary-color);
+  }
+
+  button[type="submit"],
+  button {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    border-radius: 0.25rem;
+    cursor: pointer;
+    justify-self: start;
+    transition: background-color 0.3s ease;
+  }
+
+  button[type="submit"]:hover,
+  button[type="submit"]:focus,
+  button:hover,
+  button:focus {
+    background-color: var(--secondary-color);
+    outline: none;
+  }
+
+  .error-message {
+    color: var(--error-color);
+    font-size: 0.875rem;
+    min-height: 1.25rem;
+  }
+
+  .feedback {
+    margin-top: 0.5rem;
+    font-weight: 600;
+  }
+
+  .feedback.success {
+    color: var(--success-color);
+  }
+
+  .ride-list {
+    margin-top: 1rem;
+    max-height: 200px;
+    overflow-y: auto;
+    border: 1px solid #ddd;
+    border-radius: 0.25rem;
+    padding: 0.5rem;
+    background: #fafafa;
+  }
+
+  .ride-list > div {
+    padding: 0.5rem;
+    border-bottom: 1px solid #ddd;
+  }
+
+  .ride-list > div:last-child {
+    border-bottom: none;
+  }
+
+  .chat-section {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .chat-messages {
+    flex-grow: 1;
+    border: 1px solid #ddd;
+    border-radius: 0.25rem;
+    padding: 0.5rem;
+    height: 200px;
+    overflow-y: auto;
+    background: #fafafa;
+    margin-bottom: 0.5rem;
+  }
+
+  .chat-messages > div {
+    margin-bottom: 0.5rem;
+  }
+
+  .chat-messages > div.driver {
+    text-align: left;
+    color: var(--primary-color);
+  }
+
+  .chat-messages > div.passenger {
+    text-align: right;
+    color: var(--secondary-color);
+  }
+
+  #chat-form {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  #chat-input {
+    flex-grow: 1;
+  }
+
+  .visually-hidden {
+    position: absolute !important;
+    height: 1px; width: 1px;
+    overflow: hidden;
+    clip: rect(1px, 1px, 1px, 1px);
+    white-space: nowrap;
+  }
+
+  .map-section #map-container {
+    width: 100%;
+    height: 300px;
+    background-color: #e0e0e0;
+    border-radius: 0.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+    font-style: italic;
+  }
+
+  .notifications-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-height: 150px;
+    overflow-y: auto;
+    border: 1px solid #ddd;
+    border-radius: 0.25rem;
+    background: #fafafa;
+  }
+
+  .notifications-list li {
+    padding: 0.5rem;
+    border-bottom: 1px solid #ddd;
+  }
+
+  .notifications-list li:last-child {
+    border-bottom: none;
+  }
+
+  .footer {
+    background-color: var(--primary-color);
+    color: white;
+    text-align: center;
+    padding: 1rem;
+    font-size: 0.875rem;
+  }
+
+  @media (min-width: 600px) {
+    form {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem 1.5rem;
+    }
+
+    form > label {
+      grid-column: span 2;
+    }
+
+    form > button {
+      grid-column: span 2;
+      width: fit-content;
+    }
+  }
+</style>
+
+<script>
+  (() => {
+    // Utility functions
+    function createElement(tag, attrs = {}, ...children) {
+      const el = document.createElement(tag);
+      for (const [key, value] of Object.entries(attrs)) {
+        if (key === 'class') {
+          el.className = value;
+        } else if (key === 'aria-live' || key.startsWith('aria-')) {
+          el.setAttribute(key, value);
+        } else if (key === 'htmlFor') {
+          el.htmlFor = value;
+        } else if (key === 'textContent') {
+          el.textContent = value;
+        } else {
+          el.setAttribute(key, value);
+        }
+      }
+      children.forEach(child => {
+        if (typeof child === 'string') {
+          el.appendChild(document.createTextNode(child));
+        } else if (child instanceof Node) {
+          el.appendChild(child);
+        }
+      });
+      return el;
+    }
+
+    // Navigation menu toggle
+    const navToggle = document.getElementById('nav-toggle');
+    const navMenu = document.getElementById('nav-menu');
+    navToggle.addEventListener('click', () => {
+      const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+      navToggle.setAttribute('aria-expanded', String(!expanded));
+      if (expanded) {
+        navMenu.hidden = true;
+      } else {
+        navMenu.hidden = false;
+        navMenu.querySelector('a').focus();
+      }
+    });
+
+    // Close nav menu on outside click or Escape key
+    document.addEventListener('click', (e) => {
+      if (!navMenu.contains(e.target) && e.target !== navToggle) {
+        navMenu.hidden = true;
+        navToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !navMenu.hidden) {
+        navMenu.hidden = true;
+        navToggle.setAttribute('aria-expanded', 'false');
+        navToggle.focus();
+      }
+    });
+
+    // Registration form validation and submission
+    const registrationForm = document.getElementById('registration-form');
+    const registrationFeedback = document.getElementById('registration-feedback');
+
+    function validateRegistrationForm() {
+      let valid = true;
+
+      // Clear previous errors
+      ['username', 'email', 'password', 'role'].forEach(id => {
+        const errorEl = document.getElementById(id + '-error');
+        errorEl.textContent = '';
+      });
+
+      const username = registrationForm.username.value.trim();
+      if (!username) {
+        document.getElementById('username-error').textContent = 'Username is required.';
+        valid = false;
+      } else if (username.length < 3) {
+        document.getElementById('username-error').textContent = 'Username must be at least 3 characters.';
+        valid = false;
+      }
+
+      const email = registrationForm.email.value.trim();
+      if (!email) {
+        document.getElementById('email-error').textContent = 'Email is required.';
+        valid = false;
+      } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        document.getElementById('email-error').textContent = 'Email format is invalid.';
+        valid = false;
+      }
+
+      const password = registrationForm.password.value;
+      if (!password) {
+        document.getElementById('password-error').textContent = 'Password is required.';
+        valid = false;
+      } else if (password.length < 8) {
+        document.getElementById('password-error').textContent = 'Password must be at least 8 characters.';
+        valid = false;
+      }
+
+      const role = registrationForm.role.value;
+      if (!role) {
+        document.getElementById('role-error').textContent = 'Please select a role.';
+        valid = false;
+      }
+
+      return valid;
+    }
+
+    registrationForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      registrationFeedback.textContent = '';
+      registrationFeedback.className = 'feedback';
+
+      if (!validateRegistrationForm()) {
+        registrationFeedback.textContent = 'Please fix the errors above.';
+        registrationFeedback.classList.add('error-message');
+        return;
+      }
+
+      // Simulate API call
+      try {
+        registrationFeedback.textContent = 'Registering...';
+        registrationFeedback.classList.remove('error-message');
+        registrationFeedback.classList.remove('success');
+
+        // Simulated delay
+        await new Promise(resolve => setTimeout(resolve, 1000));
+
+        // Simulated success response
+        registrationFeedback.textContent = 'Registration successful! You can now log in.';
+        registrationFeedback.classList.add('success');
+
+        registrationForm.reset();
+      } catch (error) {
+        registrationFeedback.textContent = 'Registration failed. Please try again later.';
+        registrationFeedback.classList.add('error-message');
+        console.error('Registration error:', error);
+      }
+    });
+
+    // Ride offer form validation and submission
+    const rideOfferForm = document.getElementById('ride-offer-form');
+    const rideOfferFeedback = document.getElementById('ride-offer-feedback');
+    const rideOffersList = document.getElementById('ride-offers-list');
+
+    function validateRideOfferForm() {
+      let valid = true;
+
+      ['origin', 'destination', 'date', 'time', 'seats', 'price'].forEach(id => {
+        const errorEl = document.getElementById(id + '-error');
+        if (errorEl) errorEl.textContent = '';
+      });
+
+      const origin = rideOfferForm.origin.value.trim();
+      if (!origin) {
+        document.getElementById('origin-error').textContent = 'Origin is required.';
+        valid = false;
+      }
+
+      const destination = rideOfferForm.destination.value.trim();
+      if (!destination) {
+        document.getElementById('destination-error').textContent = 'Destination is required.';
+        valid = false;
+      }
+
+      const date = rideOfferForm.date.value;
+      if (!date) {
+        document.getElementById('date-error').textContent = 'Date is required.';
+        valid = false;
+      } else {
+        const today = new Date();
+        const selectedDate = new Date(date + 'T00:00:00');
+        if (selectedDate < new Date(today.toDateString())) {
+          document.getElementById('date-error').textContent = 'Date cannot be in the past.';
+          valid = false;
+        }
+      }
+
+      const time = rideOfferForm.time.value;
+      if (!time) {
+        document.getElementById('time-error').textContent = 'Time is required.';
+        valid = false;
+      }
+
+      const seats = rideOfferForm.seats.value;
+      if (!seats || isNaN(seats) || seats < 1 || seats > 10) {
+        document.getElementById('seats-error').textContent = 'Seats must be between 1 and 10.';
+        valid = false;
+      }
+
+      const price = rideOfferForm.price.value;
+      if (price) {
+        const priceNum = Number(price);
+        if (isNaN(priceNum) || priceNum < 0) {
+          document.getElementById('price-error').textContent = 'Price must be a positive number.';
+          valid = false;
+        }
+      }
+
+      return valid;
+    }
+
+    function renderRideOffer(offer) {
+      const div = createElement('div', {}, 
+        createElement('strong', {}, `${offer.origin} → ${offer.destination}`),
+        createElement('div', {}, `Date: ${offer.date} Time: ${offer.time}`),
+        createElement('div', {}, `Seats: ${offer.seats}`),
+        offer.price !== null ? createElement('div', {}, `Price: $${offer.price.toFixed(2)}`) : null
+      );
+      return div;
+    }
+
+    let rideOffers = [];
+
+    rideOfferForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      rideOfferFeedback.textContent = '';
+      rideOfferFeedback.className = 'feedback';
+
+      if (!validateRideOfferForm()) {
+        rideOfferFeedback.textContent = 'Please fix the errors above.';
+        rideOfferFeedback.classList.add('error-message');
+        return;
+      }
+
+      try {
+        rideOfferFeedback.textContent = 'Creating ride offer...';
+        rideOfferFeedback.classList.remove('error-message');
+        rideOfferFeedback.classList.remove('success');
+
+        // Simulated delay
+        await new Promise(resolve => setTimeout(resolve, 1000));
+
+        const newOffer = {
+          origin: rideOfferForm.origin.value.trim(),
+          destination: rideOfferForm.destination.value.trim(),
+          date: rideOfferForm.date.value,
+          time: rideOfferForm.time.value,
+          seats: Number(rideOfferForm.seats.value),
+          price: rideOfferForm.price.value ? Number(rideOfferForm.price.value) : null
+        };
+
+        rideOffers.push(newOffer);
+        updateRideOffersList();
+
+        rideOfferFeedback.textContent = 'Ride offer created successfully.';
+        rideOfferFeedback.classList.add('success');
+
+        rideOfferForm.reset();
+      } catch (error) {
+        rideOfferFeedback.textContent = 'Failed to create ride offer. Please try again later.';
+        rideOfferFeedback.classList.add('error-message');
+        console.error('Ride offer error:', error);
+      }
+    });
+
+    function updateRideOffersList() {
+      rideOffersList.innerHTML = '';
+      if (rideOffers.length === 0) {
+        rideOffersList.textContent = 'No ride offers created yet.';
+        return;
+      }
+      rideOffers.forEach(offer => {
+        rideOffersList.appendChild(renderRideOffer(offer));
+      });
+    }
+
+    // Search rides form and results
+    const searchRidesForm = document.getElementById('search-rides-form');
+    const searchResults = document.getElementById('search-results');
+
+    // Simulated ride offers database (including created offers)
+    let allRideOffers = [...rideOffers];
+
+    searchRidesForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      searchResults.textContent = 'Searching...';
+
+      // Simulate API search delay
+      await new Promise(resolve => setTimeout(resolve, 800));
+
+      const originQuery = searchRidesForm['search-origin'].value.trim().toLowerCase();
+      const destinationQuery = searchRidesForm['search-destination'].value.trim().toLowerCase();
+      const dateQuery = searchRidesForm['search-date'].value;
+
+      // For demo, search in rideOffers array
+      const filtered = rideOffers.filter(offer => {
+        const matchesOrigin = originQuery ? offer.origin.toLowerCase().includes(originQuery) : true;
+        const matchesDestination = destinationQuery ? offer.destination.toLowerCase().includes(destinationQuery) : true;
+        const matchesDate = dateQuery ? offer.date === dateQuery : true;
+        return matchesOrigin && matchesDestination && matchesDate;
+      });
+
+      searchResults.innerHTML = '';
+      if (filtered.length === 0) {
+        searchResults.textContent = 'No rides found matching your criteria.';
+        return;
+      }
+
+      filtered.forEach(offer => {
+        searchResults.appendChild(renderRideOffer(offer));
+      });
+    });
+
+    // Chat functionality (simplified)
+    const chatSection = document.getElementById('chat');
+    const chatMessages = document.getElementById('chat-messages');
+    const chatForm = document.getElementById('chat-form');
+    const chatInput = document.getElementById('chat-input');
+    const chatError = document.getElementById('chat-error');
+
+    // For demo, show chat section only if user is registered (simulate)
+    let userRegistered = false;
+    registrationForm.addEventListener('submit', () => {
+      userRegistered = true;
+      chatSection.hidden = false;
+      document.getElementById('notifications').hidden = false;
+    });
+
+    // Simulated chat messages store
+    let chatHistory = [];
+
+    function renderChatMessage(message) {
+      const div = createElement('div', { class: message.sender }, message.text);
+      return div;
+    }
+
+    function updateChatMessages() {
+      chatMessages.innerHTML = '';
+      chatHistory.forEach(msg => {
+        chatMessages.appendChild(renderChatMessage(msg));
+      });
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    chatForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      chatError.textContent = '';
+      const text = chatInput.value.trim();
+      if (!text) {
+        chatError.textContent = 'Message cannot be empty.';
+        return;
+      }
+
+      // Add user message
+      chatHistory.push({ sender: 'passenger', text });
+      updateChatMessages();
+      chatInput.value = '';
+      chatInput.focus();
+
+      // Simulate driver reply after delay
+      setTimeout(() => {
+        chatHistory.push({ sender: 'driver', text: 'Thanks for your message! I will get back to you shortly.' });
+        updateChatMessages();
+      }, 1500);
+    });
+
+    // Map section: placeholder with simulated loading and basic interaction
+    const mapContainer = document.getElementById('map-container');
+    function loadMap() {
+      mapContainer.textContent = '';
+      const mapCanvas = createElement('div', { 
+        style: 'width:100%; height:100%; background: linear-gradient(135deg, #a0c4ff 25%, #bdb2ff 75%); border-radius: 0.25rem; display: flex; align-items: center; justify-content: center; color: #333; font-weight: 700;' 
+      }, 'Map would be displayed here with real-time tracking.');
+      mapContainer.appendChild(mapCanvas);
+    }
+    setTimeout(loadMap, 1000);
+
+    // Notifications section
+    const notificationsSection = document.getElementById('notifications');
+    const notificationsList = document.getElementById('notifications-list');
+
+    // Simulated notifications queue
+    let notifications = [];
+
+    function addNotification(text) {
+      const li = createElement('li', {}, text);
+      notificationsList.appendChild(li);
+      notifications.push(text);
+      notificationsSection.hidden = false;
+    }
+
+    // Simulate notifications for demo
+    setTimeout(() => {
+      if (userRegistered) {
+        addNotification('You have a new ride request.');
+      }
+    }, 3000);
+
+    setTimeout(() => {
+      if (userRegistered) {
+        addNotification('Your ride offer has been accepted.');
+      }
+    }, 6000);
+
+    // Admin dashboard section
+    const adminDashboardSection = document.getElementById('admin-dashboard');
+    const adminContent = document.getElementById('admin-content');
+
+    // For demo, show admin dashboard if user role is admin (simulate)
+    // Since no admin registration, keep hidden but prepare content
+    function loadAdminDashboard() {
+      adminContent.innerHTML = '';
+      const usersCount = 42; // Simulated data
+      const ridesCount = 128;
+      const paymentsCount = 75;
+      const reportsLink = createElement('a', { href: '#', tabindex: 0 }, 'View detailed reports');
+
+      adminContent.appendChild(createElement('p', {}, `Total Users: ${usersCount}`));
+      adminContent.appendChild(createElement('p', {}, `Total Rides: ${ridesCount}`));
+      adminContent.appendChild(createElement('p', {}, `Total Payments Processed: ${paymentsCount}`));
+      adminContent.appendChild(reportsLink);
+    }
+
+    // Accessibility: focus management for dynamic content
+    // Focus first input on page load
+    window.addEventListener('load', () => {
+      registrationForm.username.focus();
+    });
+
+  })();
+</script>
